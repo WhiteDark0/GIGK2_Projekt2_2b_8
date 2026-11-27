@@ -2,25 +2,25 @@ using UnityEngine;
 
 public class CompanyFinances
 {
-    private int money;
+    private int _money;
     
-    public int Money => money;
+    public int Money => _money;
 
     public CompanyFinances(int initialMoney)
     {
-        money = initialMoney;
+        _money = initialMoney;
     }
 
     public void AddMoney(int amount)
     {
         if (amount <= 0) return;
-        money += amount;
+        _money += amount;
     }
 
     public bool SpendMoney(int amount)
     {
-        if (amount <= 0 || amount > money) return false;
-        money -= amount;
+        if (amount <= 0 || amount > _money) return false;
+        _money -= amount;
         return true;
     }
 }
