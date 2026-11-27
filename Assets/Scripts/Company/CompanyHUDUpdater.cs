@@ -4,6 +4,7 @@ using UnityEngine;
 public class CompanyHUDUpdater : MonoBehaviour
 {
     [SerializeField] private TMP_Text _moneyText;
+    [SerializeField] private TMP_Text _levelText;
 
     void Start()
     {
@@ -11,6 +12,7 @@ public class CompanyHUDUpdater : MonoBehaviour
 
         // Subscribe to state events
         state.finances.OnMoneyChanged += UpdateMoneyText;
+        state.experience.OnLevelChanged += UpdateLevelText;
 
         RefreshAllUI();
     }
@@ -39,5 +41,14 @@ public class CompanyHUDUpdater : MonoBehaviour
             return;
         }
         _moneyText.text = $"${newMoney}";
+    }
+
+    private void UpdateLevelText(int newLevel)
+    {
+        if (_levelText == null)
+        {
+            return;
+        }
+        _levelText.text = $"Level {newLevel}";
     }
 }
