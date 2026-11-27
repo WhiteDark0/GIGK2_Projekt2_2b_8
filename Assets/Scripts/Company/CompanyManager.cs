@@ -4,6 +4,7 @@ using UnityEngine;
 public class CompanyState
 {
     public CompanyFinances finances = new CompanyFinances(1000);
+    public CompanyReputation reputation = new CompanyReputation(0);
 
 }
 public class CompanyManager : MonoBehaviour
