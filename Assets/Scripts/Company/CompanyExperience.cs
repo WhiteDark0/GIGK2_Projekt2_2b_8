@@ -39,7 +39,7 @@ public class CompanyExperience
 
     private void CheckLevelUp()
     {
-        while(_currentXP >= GetXPForNextLevel())
+        while (_currentXP >= GetXPForNextLevel())
         {
             _currentXP -= GetXPForNextLevel();
             _level++;

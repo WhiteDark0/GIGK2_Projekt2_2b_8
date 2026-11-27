@@ -3,7 +3,7 @@ using UnityEngine;
 public class CompanyFinances
 {
     private int _money;
-    
+
     public int Money => _money;
 
     public CompanyFinances(int initialMoney)
