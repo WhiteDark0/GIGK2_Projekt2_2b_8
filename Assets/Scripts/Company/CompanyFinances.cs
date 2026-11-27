@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class CompanyFinances
@@ -5,6 +6,8 @@ public class CompanyFinances
     private int _money;
 
     public int Money => _money;
+
+    public event Action<int> OnMoneyChanged;
 
     public CompanyFinances(int initialMoney)
     {
@@ -15,12 +18,14 @@ public class CompanyFinances
     {
         if (amount <= 0) return;
         _money += amount;
+        OnMoneyChanged?.Invoke(_money);
     }
 
     public bool SpendMoney(int amount)
     {
         if (amount > _money) return false;
         _money -= amount;
+        OnMoneyChanged?.Invoke(_money);
         return true;
     }
 }
