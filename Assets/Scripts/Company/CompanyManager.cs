@@ -5,7 +5,7 @@ public class CompanyState
 {
     public CompanyFinances finances = new CompanyFinances(1000);
     public CompanyReputation reputation = new CompanyReputation(0);
-
+    public CompanyExperience experience = new CompanyExperience(1, 0, 0);
 }
 public class CompanyManager : MonoBehaviour
 {
