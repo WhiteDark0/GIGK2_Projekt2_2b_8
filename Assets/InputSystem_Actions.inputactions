@@ -598,6 +598,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "DEBUG AddLevel",
+                    "type": "Button",
+                    "id": "cfffabe8-38c5-40a8-998b-03aa89f6feb7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -1027,6 +1037,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "DEBUG AddMoney",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "7053114b-508d-407e-a952-125e1bfcfe9e",
+                    "path": "<Keyboard>/numpadMultiply",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "DEBUG AddLevel",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
