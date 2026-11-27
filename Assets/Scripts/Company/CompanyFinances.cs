@@ -19,7 +19,7 @@ public class CompanyFinances
 
     public bool SpendMoney(int amount)
     {
-        if (amount <= 0 || amount > _money) return false;
+        if (amount > _money) return false;
         _money -= amount;
         return true;
     }
