@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class CompanyExperience
@@ -9,6 +10,10 @@ public class CompanyExperience
     public int Level => _level;
     public int CurrentXP => _currentXP;
     public int SkillPoints => _skillPoints;
+
+    public event Action<int, int> OnXPChanged; // (currentXP, requiredXP)
+    public event Action<int> OnLevelChanged; // (newLevel)
+    public event Action<int> OnSkillPointsChanged; // (newSkillPoints)
 
     public CompanyExperience(int initialLevel, int initialXP, int initialSkillPoints)
     {
@@ -28,6 +33,7 @@ public class CompanyExperience
     {
         if (amount > _skillPoints) return false;
         _skillPoints -= amount;
+        OnSkillPointsChanged?.Invoke(_skillPoints);
         return true;
     }
 
@@ -44,6 +50,9 @@ public class CompanyExperience
             _currentXP -= GetXPForNextLevel();
             _level++;
             _skillPoints += 3; // TODO: Make a skill point table or calculation based on level
+            OnLevelChanged?.Invoke(_level);
+            OnSkillPointsChanged?.Invoke(_skillPoints);
         }
+        OnXPChanged?.Invoke(_currentXP, GetXPForNextLevel());
     }
 }
