@@ -760,6 +760,7 @@ MonoBehaviour:
   _levelText: {fileID: 638568725}
   _dateText: {fileID: 46352655}
   _clockText: {fileID: 2010341653}
+  _flashInterval: 0.5
 --- !u!1 &900241045
 GameObject:
   m_ObjectHideFlags: 0

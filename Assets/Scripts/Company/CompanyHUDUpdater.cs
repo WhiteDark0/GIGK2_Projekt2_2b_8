@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -7,6 +8,10 @@ public class CompanyHUDUpdater : MonoBehaviour
     [SerializeField] private TMP_Text _levelText;
     [SerializeField] private TMP_Text _dateText;
     [SerializeField] private TMP_Text _clockText;
+
+    [SerializeField] private float _flashInterval = 0.5f;
+
+    private Coroutine _flashCoroutine;
 
     void Start()
     {
@@ -18,6 +23,7 @@ public class CompanyHUDUpdater : MonoBehaviour
         state.experience.OnLevelChanged += UpdateLevelText;
         time.OnTimeChanged += HandleTimeChanged;
         time.OnDayChanged += HandleDayChanged;
+        time.OnTimeCapped += StartFlashingClock;
 
         RefreshAllUI();
     }
@@ -36,6 +42,7 @@ public class CompanyHUDUpdater : MonoBehaviour
             var time = TimeManager.Instance.CurrentTime;
             time.OnTimeChanged -= HandleTimeChanged;
             time.OnDayChanged -= HandleDayChanged;
+            time.OnTimeCapped -= StartFlashingClock;
         }
     }
 
@@ -48,6 +55,11 @@ public class CompanyHUDUpdater : MonoBehaviour
         UpdateLevelText(state.experience.Level);
         UpdateDateText(time.GetFormattedDate());
         UpdateClockText(time.GetFormattedTime());
+
+        if (time.IsTimeCapped)
+            StartFlashingClock();
+        else
+            StopFlashingClock();
     }
 
     private void HandleTimeChanged(int hour, int minute)
@@ -60,6 +72,7 @@ public class CompanyHUDUpdater : MonoBehaviour
     {
         var time = TimeManager.Instance.CurrentTime;
         UpdateDateText(time.GetFormattedDate());
+        StopFlashingClock();
     }
 
     private void UpdateMoneyText(int newMoney)
@@ -96,5 +109,40 @@ public class CompanyHUDUpdater : MonoBehaviour
             return;
         }
         _clockText.text = newTime;
+    }
+
+    private void StartFlashingClock()
+    {
+        if (_clockText == null) return;
+
+        if (_flashCoroutine == null)
+        {
+            _flashCoroutine = StartCoroutine(FlashClock());
+        }
+    }
+
+    private void StopFlashingClock()
+    {
+        if (_flashCoroutine != null)
+        {
+            StopCoroutine(_flashCoroutine);
+            _flashCoroutine = null;
+        }
+
+        if (_clockText != null)
+        {
+            _clockText.alpha = 1f;
+        }
+    }
+
+    private IEnumerator FlashClock()
+    {
+        while (true)
+        {
+            _clockText.alpha = 0f;
+            yield return new WaitForSecondsRealtime(_flashInterval);
+            _clockText.alpha = 1f;
+            yield return new WaitForSecondsRealtime(_flashInterval);
+        }
     }
 }
