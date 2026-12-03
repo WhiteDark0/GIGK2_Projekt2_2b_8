@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CompanyHUDUpdater : MonoBehaviour
 {
@@ -8,6 +9,7 @@ public class CompanyHUDUpdater : MonoBehaviour
     [SerializeField] private TMP_Text _levelText;
     [SerializeField] private TMP_Text _dateText;
     [SerializeField] private TMP_Text _clockText;
+    [SerializeField] private Image _XPBar;
 
     [SerializeField] private float _flashInterval = 0.5f;
 
@@ -21,6 +23,7 @@ public class CompanyHUDUpdater : MonoBehaviour
         // Subscribe to state events
         state.finances.OnMoneyChanged += UpdateMoneyText;
         state.experience.OnLevelChanged += UpdateLevelText;
+        state.experience.OnXPChanged += UpdateXPBar;
         time.OnTimeChanged += HandleTimeChanged;
         time.OnDayChanged += HandleDayChanged;
         time.OnTimeCapped += StartFlashingClock;
@@ -35,6 +38,7 @@ public class CompanyHUDUpdater : MonoBehaviour
             var state = CompanyManager.Instance.State;
             state.finances.OnMoneyChanged -= UpdateMoneyText;
             state.experience.OnLevelChanged -= UpdateLevelText;
+            state.experience.OnXPChanged -= UpdateXPBar;
         }
 
         if (TimeManager.Instance != null)
@@ -53,6 +57,7 @@ public class CompanyHUDUpdater : MonoBehaviour
 
         UpdateMoneyText(state.finances.Money);
         UpdateLevelText(state.experience.Level);
+        UpdateXPBar(state.experience.CurrentXP, state.experience.GetXPForNextLevel());
         UpdateDateText(time.GetFormattedDate());
         UpdateClockText(time.GetFormattedTime());
 
@@ -91,6 +96,15 @@ public class CompanyHUDUpdater : MonoBehaviour
             return;
         }
         _levelText.text = $"Level {newLevel}";
+    }
+
+    private void UpdateXPBar(int currentXP, int xpForNextLevel)
+    {
+        if (_XPBar == null)
+        {
+            return;
+        }
+        _XPBar.fillAmount = (float)currentXP / xpForNextLevel;
     }
 
     private void UpdateDateText(string newDate)
