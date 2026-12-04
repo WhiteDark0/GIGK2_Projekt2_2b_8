@@ -6,8 +6,10 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private InputActionReference _moveAction;
     [SerializeField] private InputActionReference _lookAction;
+    [SerializeField] private InputActionReference _jumpAction;
     [SerializeField] private Transform _camera;
     [SerializeField] private float _moveSpeed = 4f;
+    [SerializeField] private float _jumpHeight = 1f;
     [SerializeField] private float _mouseSensitivity = 0.1f; // degrees per pixel
     [SerializeField] private float _stickSensitivity = 150f; // degrees per second
 
@@ -24,6 +26,7 @@ public class PlayerController : MonoBehaviour
     {
         _moveAction.action.Enable();
         _lookAction.action.Enable();
+        _jumpAction.action.Enable();
         Cursor.lockState = CursorLockMode.Locked;
     }
 
@@ -31,6 +34,7 @@ public class PlayerController : MonoBehaviour
     {
         _moveAction.action.Disable();
         _lookAction.action.Disable();
+        _jumpAction.action.Disable();
         Cursor.lockState = CursorLockMode.None;
     }
 
@@ -56,9 +60,16 @@ public class PlayerController : MonoBehaviour
         Vector2 input = Vector2.ClampMagnitude(_moveAction.action.ReadValue<Vector2>(), 1f);
         Vector3 velocity = (transform.right * input.x + transform.forward * input.y) * _moveSpeed;
 
-        _verticalVelocity = _controller.isGrounded ? -2f : _verticalVelocity + Physics.gravity.y * Time.deltaTime;
+        if (!_controller.isGrounded)
+            _verticalVelocity += Physics.gravity.y * Time.deltaTime;
+        else if (_jumpAction.action.WasPressedThisFrame())
+            _verticalVelocity = Mathf.Sqrt(-2f * Physics.gravity.y * _jumpHeight);
+        else
+            _verticalVelocity = -2f;
         velocity.y = _verticalVelocity;
 
-        _controller.Move(velocity * Time.deltaTime);
+        CollisionFlags collision = _controller.Move(velocity * Time.deltaTime);
+        if ((collision & CollisionFlags.Above) != 0)
+            _verticalVelocity = Mathf.Min(_verticalVelocity, 0f);
     }
 }
