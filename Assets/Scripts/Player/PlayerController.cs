@@ -1,0 +1,64 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(CharacterController))]
+public class PlayerController : MonoBehaviour
+{
+    [SerializeField] private InputActionReference _moveAction;
+    [SerializeField] private InputActionReference _lookAction;
+    [SerializeField] private Transform _camera;
+    [SerializeField] private float _moveSpeed = 4f;
+    [SerializeField] private float _mouseSensitivity = 0.1f; // degrees per pixel
+    [SerializeField] private float _stickSensitivity = 150f; // degrees per second
+
+    private CharacterController _controller;
+    private float _pitch;
+    private float _verticalVelocity;
+
+    private void Awake()
+    {
+        _controller = GetComponent<CharacterController>();
+    }
+
+    private void OnEnable()
+    {
+        _moveAction.action.Enable();
+        _lookAction.action.Enable();
+        Cursor.lockState = CursorLockMode.Locked;
+    }
+
+    private void OnDisable()
+    {
+        _moveAction.action.Disable();
+        _lookAction.action.Disable();
+        Cursor.lockState = CursorLockMode.None;
+    }
+
+    private void Update()
+    {
+        Look();
+        Move();
+    }
+
+    private void Look()
+    {
+        bool isMouse = _lookAction.action.activeControl?.device is Pointer;
+        float sensitivity = isMouse ? _mouseSensitivity : _stickSensitivity * Time.deltaTime;
+        Vector2 look = _lookAction.action.ReadValue<Vector2>() * sensitivity;
+
+        _pitch = Mathf.Clamp(_pitch - look.y, -85f, 85f);
+        _camera.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
+        transform.Rotate(0f, look.x, 0f);
+    }
+
+    private void Move()
+    {
+        Vector2 input = Vector2.ClampMagnitude(_moveAction.action.ReadValue<Vector2>(), 1f);
+        Vector3 velocity = (transform.right * input.x + transform.forward * input.y) * _moveSpeed;
+
+        _verticalVelocity = _controller.isGrounded ? -2f : _verticalVelocity + Physics.gravity.y * Time.deltaTime;
+        velocity.y = _verticalVelocity;
+
+        _controller.Move(velocity * Time.deltaTime);
+    }
+}
