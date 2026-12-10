@@ -40,6 +40,9 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (Mathf.Approximately(Time.timeScale, 0f))
+            return;
+
         Look();
         Move();
     }
