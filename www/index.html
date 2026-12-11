@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Symulator Śmieciarza | Zamów teraz!</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <div class="px-4 py-5 my-5 text-center">
+      <h1 class="display-5 fw-bold text-body-emphasis">Symulator Śmieciarza</h1>
+      <div class="col-lg-6 mx-auto">
+        <p class="lead mb-4">
+          Nasza najnowsza gra dostępna już wkrótce. Zamów teraz, by otrzymać
+          ekskluzywne bonusy tylko dla zakupów przed premierą.
+        </p>
+      </div>
+    </div>
+
+    <div class="container mb-5">
+      <div class="col-md-8 col-lg-6 mx-auto">
+        <div
+          id="screenshotsCarousel"
+          class="carousel slide mb-6"
+          data-bs-ride="carousel"
+        >
+          <div class="carousel-indicators">
+            <button
+              type="button"
+              data-bs-target="#screenshotsCarousel"
+              data-bs-slide-to="0"
+              class="active"
+              aria-current="true"
+              aria-label="Slide 1"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#screenshotsCarousel"
+              data-bs-slide-to="1"
+              aria-label="Slide 2"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#screenshotsCarousel"
+              data-bs-slide-to="2"
+              aria-label="Slide 3"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#screenshotsCarousel"
+              data-bs-slide-to="3"
+              aria-label="Slide 4"
+            ></button>
+          </div>
+
+          <div class="carousel-inner">
+            <div class="carousel-item active" data-bs-interval="46000">
+              <video class="d-block w-100" autoplay loop muted playsinline>
+                <source src="media/gameplay_trailer.mp4" type="video/mp4" />
+              </video>
+              <div class="carousel-caption text-start">
+                <h5>Zobacz trailer gry</h5>
+                <p class="opacity-75">
+                  Pierwsze wideo przedstawiające rozgrywkę i mechaniki gry.
+                </p>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <img
+                src="media/1.png"
+                aria-hidden="true"
+                alt="Zrzut ekranu nr 1"
+                class="bd-placeholder-img img-fluid d-block w-100"
+              />
+              <div class="container">
+                <div class="carousel-caption text-start">
+                  <h5>Poprowadź własne wysypisko</h5>
+                  <p class="opacity-75">
+                    Wciel się w rolę młodego biznesmena, który odziedziczył
+                    wysypisko śmieci w niewielkim mieście.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <img
+                src="media/2.png"
+                aria-hidden="true"
+                alt="Zrzut ekranu nr 2"
+                class="bd-placeholder-img img-fluid d-block w-100"
+              />
+              <div class="container">
+                <div class="carousel-caption">
+                  <h5>Czy zdołasz utrzymać przedsiębiorstwo?</h5>
+                  <p>
+                    Prowadź działalność przez wykonywanie zleceń, dbając o
+                    finanse i reputację.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="carousel-item">
+              <img
+                src="media/3.png"
+                aria-hidden="true"
+                alt="Zrzut ekranu nr 3"
+                class="bd-placeholder-img img-fluid d-block w-100"
+              />
+              <div class="container">
+                <div class="carousel-caption text-end">
+                  <h5>Jak daleko zajdzie twoje przedsiębiorstwo?</h5>
+                  <p>
+                    Zdobądź doświadczenie i odblokuj kolejne umiejętności w
+                    drzewie rozwoju, by rozszerzyć swoje wysypisko o nowe
+                    obiekty.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#screenshotsCarousel"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Poprzedni</span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#screenshotsCarousel"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Następny</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-4 my-5">
+      <div class="col-lg-8 mx-auto">
+        <h3 class="fw-bold text-body-emphasis mb-2">O grze</h3>
+        <hr class="mt-0 mb-3" />
+        <p class="text-body-secondary mb-3">
+          W Symulatorze śmieciarza wcielasz się w postać młodego biznesmena,
+          który odziedziczył wysypisko śmieci w niewielkim mieście. To biznes
+          rozwijany przez jego rodzinę od pokoleń. Jako osoba bez większego
+          doświadczenia w tej branży, musisz stawić czoła trudnemu zadaniu, ale
+          także wyjątkowej szansie. Z jednej strony możesz doprowadzić
+          wieloletni interes do bankructwa, z drugiej – stać się szanowanym
+          milionerem znanym w całym regionie.
+        </p>
+        <p class="text-body-secondary mb-3">
+          Gra zawiera wiele mechanik zarządzania biznesem. Zbieraj odpady,
+          sprzedawaj wartościowe śmieci dzięki zleceniom od klientów lub
+          sprzedaży hurtowej i poszerzaj swój interes poprzez kupowanie
+          potrzebnych maszyn, zatrudnianie pracowników oraz rozwijanie
+          umiejętności. Pilnuj swoich finansów, aby nie dopuścić do bankructwa
+          twojej działalności.
+        </p>
+        <p class="text-body-secondary mb-3">
+          Możesz swobodnie poruszać się po otwartym świecie – swoim rodzinnym
+          mieście, zarówno pieszo, jak i pojazdami. Nie tylko będziesz zarządzać
+          wysypiskiem, ale i jeździć po mieście celem wykonywania zleceń oraz
+          realizowania zakupów czy sprzedaży zasobów.
+        </p>
+        <img
+          src="media/Roadmap.png"
+          aria-hidden="true"
+          alt="Roadmap"
+          class="bd-placeholder-img img-fluid d-block mx-auto"
+        />
+        <p class="text-body-secondary mb-0">
+          Gra w dniu premiery będzie dostępna jako produkt Early Access. Do
+          końca 2027 roku planujemy wprowadzić aktualizacje, które mają dodać:
+        </p>
+        <ul class="text-body-secondary mb-0">
+          <li>Nowe rodzaje zleceń</li>
+          <li>Nowe typy pojazdów: motocykle do poruszania się po mieście</li>
+          <li>
+            Nowe kategorie przedmiotów do znalezienia w śmieciach i
+            odpowiadających im handlarzy
+          </li>
+          <li>
+            Możliwość przeniesienia firmy na inną działkę, większej powierzchnią
+            od tej początkowej
+          </li>
+          <li>Większe możliwości personalizacji swojej postaci</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="px-4 my-5">
+      <div class="col-lg-8 mx-auto">
+        <h3 class="fw-bold text-body-emphasis mb-2">Opinie</h3>
+        <hr class="mt-0 mb-3" />
+
+        <div class="row row-cols-1 row-cols-md-2 g-3">
+          <div class="col">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-1"
+                >
+                  <h6 class="card-title fw-bold mb-0">IGN</h6>
+                  <span class="badge text-bg-success">7/10</span>
+                </div>
+                <div class="text-warning mb-2" aria-label="Ocena 7 na 10">
+                  ★★★★★★★☆☆☆
+                </div>
+                <p class="card-text text-body-secondary small mb-0">
+                  Ciekawy symulator z dobrze zaprojektowanym światem, który daje
+                  graczowi poczucie bycia częścią lokalnej społeczności – nie
+                  tylko zarządzamy wysypiskiem, ale i wykonujemy zlecenia dla
+                  tutejszych mieszkańców czy handlujemy ze sklepami.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-1"
+                >
+                  <h6 class="card-title fw-bold mb-0">Eurogamer</h6>
+                  <span class="badge text-bg-success">4/5</span>
+                </div>
+                <div class="text-warning mb-2" aria-label="Ocena 4 na 5">
+                  ★★★★☆
+                </div>
+                <p class="card-text text-body-secondary small mb-0">
+                  Rozwój postaci i działalności od zera jest bardzo
+                  satysfakcjonujący. Gra wciąga na długie godziny, mimo
+                  powtarzalnych zadań.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-1"
+                >
+                  <h6 class="card-title fw-bold mb-0">GameSpot</h6>
+                  <span class="badge text-bg-warning">6/10</span>
+                </div>
+                <div class="text-warning mb-2" aria-label="Ocena 6 na 10">
+                  ★★★★★★☆☆☆☆
+                </div>
+                <p class="card-text text-body-secondary small mb-0">
+                  Gra jest przyjemna, momentami wciągająca, ale wymaga większej
+                  różnorodności zadań.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card h-100 shadow-sm">
+              <div class="card-body">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-4"
+                >
+                  <h6 class="card-title fw-bold mb-0">Metacritic</h6>
+                  <span class="badge text-bg-success">76</span>
+                </div>
+                <p class="card-text text-body-secondary small mb-0">
+                  <i>Średnia ocen od 21 krytyków z agregatora Metacritic</i>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-4 py-5 my-5">
+      <h2 class="display-6 fw-bold text-body-emphasis text-center mb-4">
+        Zamów teraz i otrzymaj ekskluzywne bonusy!
+      </h2>
+      <div class="col-sm-8 col-md-6 col-lg-4 mx-auto">
+        <div class="card shadow-sm">
+          <div class="card-body p-4 d-flex flex-column">
+            <p class="text-body-secondary mb-3">
+              Zamawiając grę przed premierą, otrzymasz dostęp do ekskluzywnych
+              bonusów:
+            </p>
+            <ul class="list-group list-group-flush mb-4">
+              <li class="list-group-item px-0">Dodatkowe zlecenia</li>
+              <li class="list-group-item px-0">
+                Pakiet startowy dla twojego wysypiska
+              </li>
+              <li class="list-group-item px-0">Unikalne malowania pojazdów</li>
+            </ul>
+            <div class="d-grid mt-auto">
+              <a href="#" class="btn btn-primary btn-lg">Zamów teraz</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="px-4 my-4">
+      <div class="col-lg-8 mx-auto">
+        <div class="card shadow-sm">
+          <div class="card-body py-3 px-4">
+            <div class="row row-cols-2 row-cols-md-4 g-3 text-center">
+              <div class="col">
+                <div class="fs-5 text-body-emphasis">
+                  Trashman Simulator Games
+                </div>
+                <div class="fw-bold small text-body-secondary">Producent</div>
+              </div>
+              <div class="col">
+                <div class="fs-5 text-body-emphasis">
+                  Trashman Simulator Games
+                </div>
+                <div class="fw-bold small text-body-secondary">Wydawca</div>
+              </div>
+              <div class="col">
+                <div class="fs-5 text-body-emphasis">29 stycznia 2027</div>
+                <div class="fw-bold small text-body-secondary">
+                  Data wydania
+                </div>
+              </div>
+              <div class="col">
+                <div class="mb-1">
+                  <span class="badge text-bg-secondary">Symulatory</span>
+                  <span class="badge text-bg-secondary">Zarządzanie</span>
+                  <span class="badge text-bg-secondary">Gospodarka</span>
+                  <span class="badge text-bg-secondary">Jednoosobowe</span>
+                  <span class="badge text-bg-secondary">Niezależne</span>
+                </div>
+                <div class="fw-bold small text-body-secondary">Tagi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
