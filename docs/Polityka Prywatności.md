@@ -2,8 +2,6 @@
 
 *Ostatnia aktualizacja: 17 grudnia 2026*
 
-**W skrócie: gra nie zbiera ani nie wysyła Twoich danych osobowych.**
-
 ## Administrator
 
 Trashman Simulator Games, kontakt: [tsg@example.org](mailto:tsg@example.org)
